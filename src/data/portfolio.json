@@ -2,7 +2,7 @@
 	"meta": {
 		"version": "1.0",
 		"last_updated": "2026-05-20",
-		"note": "Data source for the portfolio site. Images live in /public/projects/{slug}/. The first element of 'image' is the static placeholder that loads immediately; swap for animated content (gif/webm) on intersection. 'video' is the path to the webm/mp4 shown when the card is visible. 'rybbitWidget' (optional) is a Rybbit site id: shows the live-visitors widget on the card and detail page."
+		"note": "Data source for the portfolio site. Images live in /public/projects/{slug}/. The first element of 'image' is the static placeholder that loads immediately; swap for animated content (gif/webm) on intersection. 'video' is the path to the webm/mp4 shown when the card is visible. 'rybbitWidget' (optional) is a Rybbit site id: shows the last-7-days visits on the card and detail page."
 	},
 	"about": {
 		"name": "Sebastian Asprino",

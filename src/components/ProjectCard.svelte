@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from "svelte";
-	import { rybbitWidgetUrl, RYBBIT_INLINE_SIZE } from "../lib/rybbit";
+	import RybbitStats from "./RybbitStats.svelte";
 
 	export let project: {
 		id: string;
@@ -50,8 +50,8 @@
 	});
 </script>
 
-<!-- El link del título se estira sobre toda la card (::after); así el iframe
-     de Rybbit queda fuera del <a> y recibe sus propios clics. -->
+<!-- El link del título se estira sobre toda la card (::after): toda la card es
+     clickeable sin meter el resto del contenido dentro del <a>. -->
 <article class="card" bind:this={container}>
 	<div class="media">
 		{#if project.image[0]}
@@ -102,15 +102,7 @@
 		</div>
 
 		{#if project.rybbitWidget}
-			<iframe
-				class="live"
-				src={rybbitWidgetUrl(project.rybbitWidget, "inline")}
-				width={RYBBIT_INLINE_SIZE.width}
-				height={RYBBIT_INLINE_SIZE.height}
-				loading="lazy"
-				title="Visitantes en vivo"
-				scrolling="no"
-			></iframe>
+			<RybbitStats siteId={project.rybbitWidget} />
 		{/if}
 	</div>
 </article>
@@ -225,18 +217,6 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 6px;
-	}
-
-	/* Por encima del ::after del link para que no se lo coma. color-scheme
-	   igual al del widget: si difieren, el navegador pinta un fondo opaco
-	   detrás del iframe en vez de dejarlo transparente. */
-	.live {
-		position: relative;
-		z-index: 1;
-		display: block;
-		flex-shrink: 0;
-		border: 0;
-		color-scheme: dark;
 	}
 
 	.badges {

@@ -4,11 +4,8 @@ import FishCreate from "../../components/FishCreate.svelte";
 import ImageLightbox from "../../components/ImageLightbox.svelte";
 import portfolio from "../../data/portfolio.json";
 import { buildIconMap } from "../../lib/stack";
-import {
-	rybbitWidgetUrl,
-	RYBBIT_CARD_SIZE,
-	RYBBIT_INLINE_SIZE,
-} from "../../lib/rybbit";
+import RybbitStats from "../../components/RybbitStats.svelte";
+import { rybbitWidgetUrl, RYBBIT_CARD_SIZE } from "../../lib/rybbit";
 import type { GetStaticPaths } from "astro";
 import { SITE, LOCATION_LABEL, breadcrumbs, projectWork, webPage } from "../../lib/seo";
 
@@ -52,15 +49,9 @@ const schema = [
 				<p class="tagline">{project.tagline}</p>
 				{
 					rybbitWidget && (
-						<iframe
-							class="live live--inline"
-							src={rybbitWidgetUrl(rybbitWidget, "inline")}
-							width={RYBBIT_INLINE_SIZE.width}
-							height={RYBBIT_INLINE_SIZE.height}
-							loading="lazy"
-							title="Visitantes en vivo"
-							scrolling="no"
-						/>
+						<div class="live live--inline">
+							<RybbitStats siteId={rybbitWidget} client:visible />
+						</div>
 					)
 				}
 			</header>
@@ -165,11 +156,11 @@ const schema = [
 		rybbitWidget && (
 			<iframe
 				class="live live--card"
-				src={rybbitWidgetUrl(rybbitWidget, "card")}
+				src={rybbitWidgetUrl(rybbitWidget)}
 				width={RYBBIT_CARD_SIZE.width}
 				height={RYBBIT_CARD_SIZE.height}
 				loading="lazy"
-				title="Visitantes en vivo"
+				title="Visitas de los últimos 7 días"
 				scrolling="no"
 			/>
 		)
@@ -277,10 +268,10 @@ const schema = [
 		font-family: var(--font-text);
 	}
 
-	/* Widget de Rybbit: la card fija abajo a la izquierda solo cuando sobra
-	   margen al lado de la columna de 720px; si no, la píldora va en el header
-	   (fija taparía contenido en pantallas chicas). color-scheme igual al del
-	   widget para que el iframe quede transparente. */
+	/* Visitas de Rybbit: la card (iframe) fija abajo a la izquierda solo cuando
+	   sobra margen al lado de la columna de 720px; si no, la píldora va en el
+	   header (fija taparía contenido en pantallas chicas). color-scheme igual
+	   al del widget para que el iframe quede transparente. */
 	.live {
 		display: block;
 		border: 0;
