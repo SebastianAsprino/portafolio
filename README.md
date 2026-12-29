@@ -21,6 +21,8 @@ Producción: <https://asprino.dev>
 - **Seguridad**: cabeceras CSP sin `unsafe-inline` para scripts (los hashes de los scripts inline se
   calculan al final del build), HSTS, `frame-ancestors 'none'`, COOP/CORP/COEP y `security.txt`.
 - SEO: Open Graph, Twitter cards y `robots.txt`.
+- **Agentes de IA**: `llms.txt`, preferencias de uso (`Content-Signal`) en `robots.txt`, cabeceras `Link` y
+  versión Markdown de inicio, tecnologías, contacto y proyectos (`Accept: text/markdown` o `<página>/index.md`).
 
 ## Stack
 
@@ -44,10 +46,12 @@ Producción: <https://asprino.dev>
 │   ├── data/             # portfolio.json (proyectos), cv.json (resumen) y techs.ts (catálogo de tecnologías)
 │   ├── lib/
 │   │   ├── fish.ts        # paleta, sprites por defecto, cliente de la API de peces
+│   │   ├── markdown.ts    # versión Markdown de las páginas para agentes
 │   │   └── stack.ts       # nombre en `stack` → ícono, e índice de filtros de /tecnologias
 │   └── integrations/
 │       └── csp-headers.mjs # hook astro:build:done que escribe los hashes CSP en dist/_headers
-├── public/               # estáticos: _headers, security.txt, robots.txt, imágenes y videos de proyectos
+├── functions/            # Cloudflare Pages Function: responde Markdown según la cabecera Accept
+├── public/               # estáticos: _headers, _routes.json (rutas que pasan por functions/), security.txt, robots.txt, imágenes y videos de proyectos
 ├── scripts/              # optimización de medios y stack-icons.ts (baja los íconos del catálogo)
 └── worker/               # API de peces (Cloudflare Worker)
     └── src/
@@ -78,6 +82,9 @@ bun run typecheck    # tsc --noEmit
 bun run build        # sitio estático en dist/ (+ hashes CSP en dist/_headers)
 bun run preview
 ```
+
+`astro preview` no ejecuta `functions/` ni aplica `_headers`. Para probarlos, después del build:
+`bunx wrangler pages dev dist`.
 
 Por defecto el sitio usa la API de producción. Para apuntar a un worker local, copia `.env.example` a
 `.env` y define `PUBLIC_FISH_API_URL=http://localhost:8787` (también hay que permitir ese origen en
