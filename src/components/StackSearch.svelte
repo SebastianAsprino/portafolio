@@ -1,11 +1,13 @@
 <script lang="ts">
 	import type { ComponentProps } from "svelte";
 	import ProjectCard from "./ProjectCard.svelte";
+	import type { Lang } from "../lib/i18n";
 	import type { TechFilter, TechGroup } from "../lib/stack";
 
 	type Project = ComponentProps<typeof ProjectCard>["project"];
 
 	interface Props {
+		lang?: Lang;
 		projects: Project[];
 		groups: TechGroup[];
 		/** Id de proyecto → ids de catálogo de su stack. */
@@ -14,7 +16,33 @@
 		icons: Record<string, string>;
 	}
 
-	let { projects, groups, techsByProject, icons }: Props = $props();
+	let { lang = "es", projects, groups, techsByProject, icons }: Props = $props();
+
+	const TEXT = {
+		es: {
+			filter: "Filtrar proyectos por tecnología",
+			none: "sin proyectos publicados todavía",
+			hint: "elegí tecnologías para filtrar; el número es en cuántos proyectos aparece",
+			of: "de",
+			with: "con",
+			remove: "Quitar",
+			clear: "limpiar",
+			show: "ver ↓",
+			projects: (n: number) => `${n} proyecto${n === 1 ? "" : "s"}`,
+		},
+		en: {
+			filter: "Filter projects by technology",
+			none: "no published projects yet",
+			hint: "pick technologies to filter; the number is how many projects use each one",
+			of: "of",
+			with: "with",
+			remove: "Remove",
+			clear: "clear",
+			show: "view ↓",
+			projects: (n: number) => `${n} project${n === 1 ? "" : "s"}`,
+		},
+	};
+	const t = $derived(TEXT[lang]);
 
 	const techById = $derived(
 		new Map<string, TechFilter>(groups.flatMap((g) => g.techs.map((t) => [t.id, t] as const))),
@@ -40,13 +68,11 @@
 	function showResults() {
 		resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
 	}
-
-	const plural = (n: number) => `${n} proyecto${n === 1 ? "" : "s"}`;
 </script>
 
 <div class="stack">
 	<!-- Un solo bloque: una fila por categoría y, al pie, el estado del filtro. -->
-	<section class="panel" aria-label="Filtrar proyectos por tecnología">
+	<section class="panel" aria-label={t.filter}>
 		<div class="rows">
 			{#each groups as group (group.id)}
 				<div class="row">
@@ -62,8 +88,8 @@
 									aria-pressed={active}
 									disabled={tech.count === 0}
 									title={tech.count === 0
-										? `${tech.label}: sin proyectos publicados todavía`
-										: `${tech.label}: ${plural(tech.count)}`}
+										? `${tech.label}: ${t.none}`
+										: `${tech.label}: ${t.projects(tech.count)}`}
 									onclick={() => toggle(tech.id)}
 								>
 									<img src={tech.icon} alt="" width="16" height="16" />
@@ -82,10 +108,10 @@
 		<div class="status" class:filtering={selected.length > 0}>
 			<p class="status-count" aria-live="polite">
 				{#if selected.length === 0}
-					{plural(projects.length)}
-					<span class="hint">· elegí tecnologías para filtrar; el número es en cuántos proyectos aparece</span>
+					{t.projects(projects.length)}
+					<span class="hint">· {t.hint}</span>
 				{:else}
-					{filtered.length} de {plural(projects.length)} con
+					{filtered.length} {t.of} {t.projects(projects.length)} {t.with}
 				{/if}
 			</p>
 			{#if selected.length > 0}
@@ -97,7 +123,7 @@
 								<button
 									type="button"
 									class="selected-chip"
-									aria-label="Quitar {tech.label}"
+									aria-label="{t.remove} {tech.label}"
 									onclick={() => toggle(id)}
 								>
 									<img src={tech.icon} alt="" width="14" height="14" />
@@ -109,8 +135,8 @@
 					{/each}
 				</ul>
 				<div class="status-actions">
-					<button type="button" class="link-btn" onclick={clear}>limpiar</button>
-					<button type="button" class="link-btn" onclick={showResults}>ver ↓</button>
+					<button type="button" class="link-btn" onclick={clear}>{t.clear}</button>
+					<button type="button" class="link-btn" onclick={showResults}>{t.show}</button>
 				</div>
 			{/if}
 		</div>
@@ -118,7 +144,7 @@
 
 	<div class="results" bind:this={resultsEl}>
 		{#each filtered as project (project.id)}
-			<ProjectCard {project} {icons} />
+			<ProjectCard {lang} {project} {icons} />
 		{/each}
 	</div>
 </div>

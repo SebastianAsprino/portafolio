@@ -1,0 +1,53 @@
+---
+// Link a la misma página en el otro idioma, para las vistas sin el nav de
+// BentoLayout. Reemplaza la entrada del historial para que "volver" siga
+// llevando a la página anterior y no al otro idioma.
+import type { Lang, Paths } from "../lib/i18n";
+
+interface Props {
+	lang: Lang;
+	paths: Paths;
+	side?: "left" | "right";
+}
+
+const { lang, paths, side = "right" } = Astro.props;
+const other = lang === "es" ? "en" : "es";
+---
+
+<a
+	href={paths[other]}
+	hreflang={other}
+	lang={other}
+	data-astro-history="replace"
+	class:list={["lang-switch", side]}>{other === "en" ? "English" : "Español"}</a
+>
+
+<style>
+	.lang-switch {
+		position: fixed;
+		top: 1rem;
+		z-index: 10;
+		color: rgba(200, 232, 248, 0.75);
+		font-family: var(--font-text);
+		font-size: 0.96rem;
+		text-decoration: none;
+		background: rgba(0, 10, 30, 0.72);
+		border: 1px solid rgba(130, 200, 255, 0.18);
+		padding: 0.35rem 0.75rem;
+		backdrop-filter: blur(4px);
+		transition: border-color 0.15s, color 0.15s;
+	}
+
+	.left {
+		left: 1rem;
+	}
+
+	.right {
+		right: 1rem;
+	}
+
+	.lang-switch:hover {
+		color: #c8e8f8;
+		border-color: rgba(130, 200, 255, 0.45);
+	}
+</style>

@@ -1,19 +1,25 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import FishCreate from "../components/FishCreate.svelte";
+import { ROUTES, type Lang, type PageId, type Paths } from "../lib/i18n";
 import type { JsonLdNode } from "../lib/seo";
 
 interface Props {
+	lang?: Lang;
+	/** La página en cada idioma; sin esto el link de idioma lleva al inicio. */
+	paths?: Paths;
 	title: string;
 	description?: string;
 	noindex?: boolean;
 	schema?: JsonLdNode[];
 	/** Sin subtítulo propio (inicio) el h1 es el nombre; si no, el subtítulo. */
 	subtitle?: string;
-	activeSection?: string;
+	activeSection?: PageId;
 }
 
 const {
+	lang = "es",
+	paths,
 	title,
 	description,
 	noindex,
@@ -25,9 +31,44 @@ const {
 const nameIsHeading = !subtitle;
 const NameTag = nameIsHeading ? "h1" : "span";
 const SubtitleTag = nameIsHeading ? "span" : "h1";
+
+const t = {
+	es: {
+		tagline: "Fullstack · Backend · Frontend · DevOps · Arquitectura",
+		home: "Inicio",
+		technologies: "Tecnologías",
+		contact: "Contacto",
+		fish: "Peces",
+		createFish: "Dejar mi pez",
+		createFishShort: "+ dejar mi pez",
+		menu: "Menú",
+		footer: "Hecho con Astro · 2026",
+	},
+	en: {
+		tagline: "Fullstack · Backend · Frontend · DevOps · Architecture",
+		home: "Home",
+		technologies: "Technologies",
+		contact: "Contact",
+		fish: "Fish",
+		createFish: "Leave my fish",
+		createFishShort: "+ leave my fish",
+		menu: "Menu",
+		footer: "Made with Astro · 2026",
+	},
+}[lang];
+
+const sections = ["home", "technologies", "contact"] as const;
+const other = lang === "es" ? "en" : "es";
+const langLink = {
+	href: (paths ?? ROUTES.home)[other],
+	hreflang: other,
+	lang: other,
+	"data-astro-history": "replace",
+} as const;
+const langLabel = other === "en" ? "English" : "Español";
 ---
 
-<BaseLayout title={title} description={description} noindex={noindex} schema={schema}>
+<BaseLayout lang={lang} paths={paths} title={title} description={description} noindex={noindex} schema={schema}>
 	<div class="site-center">
 		<div class="bento">
 			<header class="block block--header">
@@ -36,47 +77,38 @@ const SubtitleTag = nameIsHeading ? "span" : "h1";
 
 			<div class="block block--top">
 				<SubtitleTag class="tagline">
-					{subtitle ?? "Fullstack · Backend · Frontend · DevOps · Arquitectura"}
+					{subtitle ?? t.tagline}
 				</SubtitleTag>
 			</div>
 
 			<nav class="block block--nav">
 				<div class="nav-wide">
 					<ul>
+						{
+							sections.map((id) => (
+								<li>
+									<a href={ROUTES[id][lang]} class:list={[{ active: activeSection === id }]}>
+										{t[id]}
+									</a>
+								</li>
+							))
+						}
+						<li class="nav-sep"></li>
+						<li><a href={ROUTES.fish[lang]}>{t.fish}</a></li>
 						<li>
-							<a href="/" class:list={[{ active: activeSection === "inicio" }]}
-								>Inicio</a
-							>
-						</li>
-						<li>
-							<a
-								href="/tecnologias"
-								class:list={[{ active: activeSection === "tecnologias" }]}
-								>Tecnologías</a
-							>
-						</li>
-						<li>
-							<a
-								href="/contacto"
-								class:list={[{ active: activeSection === "contacto" }]}
-								>Contacto</a
-							>
+							<a class="nav-btn" href={ROUTES.createFish[lang]}>{t.createFishShort}</a>
 						</li>
 						<li class="nav-sep"></li>
-						<li><a href="/peces">Peces</a></li>
-						<li>
-							<a class="nav-btn" href="/crear-pez">+ dejar mi pez</a>
-						</li>
+						<li><a {...langLink}>{langLabel}</a></li>
 					</ul>
 				</div>
 				<details class="nav-narrow">
-					<summary>Menu</summary>
+					<summary>{t.menu}</summary>
 					<ul>
-						<li><a href="/">Inicio</a></li>
-						<li><a href="/tecnologias">Tecnologías</a></li>
-						<li><a href="/contacto">Contacto</a></li>
-						<li><a href="/peces">Peces</a></li>
-						<li><a href="/crear-pez">Dejar mi pez</a></li>
+						{sections.map((id) => <li><a href={ROUTES[id][lang]}>{t[id]}</a></li>)}
+						<li><a href={ROUTES.fish[lang]}>{t.fish}</a></li>
+						<li><a href={ROUTES.createFish[lang]}>{t.createFish}</a></li>
+						<li><a {...langLink}>{langLabel}</a></li>
 					</ul>
 				</details>
 			</nav>
@@ -86,11 +118,11 @@ const SubtitleTag = nameIsHeading ? "span" : "h1";
 			</main>
 
 			<footer class="block block--footer">
-				<span>Hecho con Astro · 2026</span>
+				<span>{t.footer}</span>
 			</footer>
 		</div>
 	</div>
-	<FishCreate client:load />
+	<FishCreate {lang} client:load />
 </BaseLayout>
 
 <style>

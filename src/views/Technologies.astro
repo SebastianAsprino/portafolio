@@ -1,0 +1,51 @@
+---
+import BentoLayout from "../layouts/BentoLayout.astro";
+import StackSearch from "../components/StackSearch.svelte";
+import { ROUTES, type Lang } from "../lib/i18n";
+import { getPortfolio } from "../lib/portfolio";
+import { buildIconMap, buildTechIndex } from "../lib/stack";
+import { SITE, LOCATION_LABEL, webPage } from "../lib/seo";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { projects } = getPortfolio(lang);
+
+const icons = buildIconMap([...new Set(projects.flatMap((p) => p.stack))]);
+const { groups, techsByProject } = buildTechIndex(projects, lang);
+
+const t = {
+	es: {
+		title: "Tecnologías",
+		description: `Stack de Sebastian Asprino, desarrollador fullstack en ${LOCATION_LABEL}: TypeScript, Svelte, React, Python, Go, AWS y Cloudflare.`,
+		schema: "Tecnologías y proyectos donde se aplicaron.",
+	},
+	en: {
+		title: "Technologies",
+		description: `Tech stack of Sebastian Asprino, fullstack developer in ${LOCATION_LABEL}: TypeScript, Svelte, React, Python, Go, AWS and Cloudflare.`,
+		schema: "Technologies and the projects where they were used.",
+	},
+}[lang];
+const title = `${t.title} · Sebastian Asprino`;
+---
+
+<BentoLayout
+	lang={lang}
+	paths={ROUTES.technologies}
+	title={title}
+	description={t.description}
+	schema={[webPage("CollectionPage", `${SITE}${ROUTES.technologies[lang]}`, title, t.schema, lang)]}
+	activeSection="technologies"
+	subtitle={t.title}
+>
+	<StackSearch
+		{lang}
+		{projects}
+		{groups}
+		{techsByProject}
+		{icons}
+		client:load
+	/>
+</BentoLayout>

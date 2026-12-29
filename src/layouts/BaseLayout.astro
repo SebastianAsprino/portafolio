@@ -6,9 +6,13 @@ import "@fontsource/pixelify-sans/700.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/700.css";
 import OceanBackground from "../components/OceanBackground.svelte";
+import { LANGS, type Lang, type Paths } from "../lib/i18n";
 import { person, website, LOCATION_LABEL, type JsonLdNode } from "../lib/seo";
 import { MARKDOWN_PAGES, markdownPath } from "../lib/markdown";
 interface Props {
+	lang?: Lang;
+	/** La página en cada idioma, para los hreflang; se omite si no tiene traducción. */
+	paths?: Paths;
 	title?: string;
 	description?: string;
 	/** Páginas que no deben indexarse (404): agrega noindex y omite el canonical. */
@@ -18,6 +22,8 @@ interface Props {
 }
 
 const {
+	lang = "es",
+	paths,
 	title = "Portafolio",
 	description = `Desarrollador fullstack en ${LOCATION_LABEL}. Construyo software de principio a fin: APIs, bases de datos, interfaces y despliegue.`,
 	noindex = false,
@@ -29,21 +35,28 @@ const hasMarkdown = canonical.pathname in MARKDOWN_PAGES;
 const ogImage = new URL("/og.jpg", Astro.site);
 const jsonLd = JSON.stringify({
 	"@context": "https://schema.org",
-	"@graph": [website, person, ...schema],
+	"@graph": [website(lang), person(lang), ...schema],
 });
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+		{
+			paths &&
+				LANGS.map((l) => (
+					<link rel="alternate" hreflang={l} href={new URL(paths[l], Astro.site)} />
+				))
+		}
+		{paths && <link rel="alternate" hreflang="x-default" href={new URL(paths.es, Astro.site)} />}
 
 		<meta property="og:type" content="website" />
-		<meta property="og:locale" content="es_CO" />
+		<meta property="og:locale" content={lang === "es" ? "es_CO" : "en_US"} />
 		<meta property="og:site_name" content="Sebastian Asprino" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
@@ -51,7 +64,7 @@ const jsonLd = JSON.stringify({
 		<meta property="og:image" content={ogImage} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content="Portafolio de Sebastian Asprino" />
+		<meta property="og:image:alt" content={lang === "es" ? "Portafolio de Sebastian Asprino" : "Sebastian Asprino's portfolio"} />
 
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:creator" content="@Seb_Asp" />

@@ -18,7 +18,6 @@ const RYBBIT_ORIGIN = "https://rybbit.asprino.dev";
 const ACCENT = "82c8ff";
 
 const WINDOW_MINUTES = 10080;
-export const RYBBIT_WINDOW_LABEL = "7 días";
 
 // Medido con el widget renderizado. Si Rybbit cambia su CSS, revisar.
 export const RYBBIT_CARD_SIZE = { width: 260, height: 230 };

@@ -9,6 +9,8 @@
 // `icon` dice de dónde baja el ícono scripts/stack-icons.ts; el sitio solo usa
 // el archivo resultante en /public/stack-icons (ver iconPath).
 
+import type { Lang } from "../lib/i18n";
+
 export type TechCategory =
 	| "lenguajes"
 	| "frontend"
@@ -39,15 +41,15 @@ export interface Tech {
 	icon: IconSource;
 }
 
-export const CATEGORIES: { id: TechCategory; label: string }[] = [
-	{ id: "lenguajes", label: "Lenguajes" },
-	{ id: "frontend", label: "Frontend" },
-	{ id: "backend", label: "Backend" },
-	{ id: "datos", label: "Datos" },
-	{ id: "infra", label: "Infra y deploy" },
-	{ id: "aws", label: "AWS" },
-	{ id: "herramientas", label: "Herramientas" },
-	{ id: "otros", label: "Geo y multimedia" },
+export const CATEGORIES: { id: TechCategory; label: Record<Lang, string> }[] = [
+	{ id: "lenguajes", label: { es: "Lenguajes", en: "Languages" } },
+	{ id: "frontend", label: { es: "Frontend", en: "Frontend" } },
+	{ id: "backend", label: { es: "Backend", en: "Backend" } },
+	{ id: "datos", label: { es: "Datos", en: "Data" } },
+	{ id: "infra", label: { es: "Infra y deploy", en: "Infra and deployment" } },
+	{ id: "aws", label: { es: "AWS", en: "AWS" } },
+	{ id: "herramientas", label: { es: "Herramientas", en: "Tools" } },
+	{ id: "otros", label: { es: "Geo y multimedia", en: "Geo and media" } },
 ];
 
 // Isotipo de Fiber: las tres líneas de su logo oficial (gofiber/docs,

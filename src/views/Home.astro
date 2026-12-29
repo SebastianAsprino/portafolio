@@ -1,0 +1,104 @@
+---
+import BentoLayout from "../layouts/BentoLayout.astro";
+import ProjectCard from "../components/ProjectCard.svelte";
+import { ROUTES, type Lang } from "../lib/i18n";
+import { getPortfolio } from "../lib/portfolio";
+import { buildIconMap } from "../lib/stack";
+import { SITE, LOCATION_LABEL, webPage } from "../lib/seo";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { about, contact, projects, summary } = getPortfolio(lang);
+
+const icons = buildIconMap([...new Set(projects.flatMap((p) => p.stack))]);
+
+const t = {
+	es: {
+		title: `Sebastian Asprino · Desarrollador Fullstack en ${about.location.city}`,
+		description: `Desarrollador fullstack en ${LOCATION_LABEL}: APIs, bases de datos, interfaces y despliegue con TypeScript, Python y Go. Freelance y remoto.`,
+		about: "sobre mí",
+		available: "Disponible para",
+	},
+	en: {
+		title: `Sebastian Asprino · Fullstack Developer in ${about.location.city}`,
+		description: `Fullstack developer in ${LOCATION_LABEL}: APIs, databases, interfaces and deployment with TypeScript, Python and Go. Freelance and remote.`,
+		about: "about me",
+		available: "Available for",
+	},
+}[lang];
+---
+
+<BentoLayout
+	lang={lang}
+	paths={ROUTES.home}
+	title={t.title}
+	description={t.description}
+	activeSection="home"
+	schema={[webPage("ProfilePage", `${SITE}${ROUTES.home[lang]}`, t.title, t.description, lang)]}
+>
+	<section class="summary">
+		<span class="label">{t.about}</span>
+		<p>{summary.intro}</p>
+		<p class="stack-line">{summary.stack}</p>
+		<p class="stack-line">
+			{t.available} {contact.available_for}
+		</p>
+	</section>
+
+	<div class="projects-grid">
+		{
+			projects.map((p) => (
+				<ProjectCard {lang} project={p} icons={icons} client:visible />
+			))
+		}
+	</div>
+</BentoLayout>
+
+<style>
+	.summary {
+		background: rgba(0, 10, 30, 0.72);
+		border: 1px solid rgba(130, 200, 255, 0.18);
+		backdrop-filter: blur(2px);
+		padding: 0.85rem 1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		margin-bottom: 6px;
+	}
+
+	.label {
+		font-size: 0.72rem;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: rgba(130, 200, 255, 0.5);
+		font-family: var(--font-text);
+	}
+
+	.summary p {
+		font-family: var(--font-text);
+		font-size: 0.94rem;
+		color: rgba(200, 232, 248, 0.75);
+		line-height: 1.6;
+		margin: 0;
+	}
+
+	.stack-line {
+		color: rgba(200, 232, 248, 0.42) !important;
+		font-size: 0.84rem !important;
+	}
+
+	.projects-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 6px;
+	}
+
+	@media (max-width: 640px) {
+		.projects-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

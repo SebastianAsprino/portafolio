@@ -1,12 +1,5 @@
 ---
-import BentoLayout from "../layouts/BentoLayout.astro";
-import FishGallery from "../components/FishGallery.svelte";
+import Fish from "../views/Fish.astro";
 ---
 
-<BentoLayout
-	title="Peces · Sebastian Asprino"
-	description="Galería de peces pixel-art creados por los visitantes del portafolio de Sebastian Asprino."
-	subtitle="Peces del océano"
->
-	<FishGallery client:load />
-</BentoLayout>
+<Fish lang="es" />

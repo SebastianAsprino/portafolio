@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from "astro";
+import Project from "../../../views/Project.astro";
+import { getPortfolio } from "../../../lib/portfolio";
+
+export const getStaticPaths: GetStaticPaths = () =>
+	getPortfolio("en").projects.map((project) => ({
+		params: { slug: project.slug },
+		props: { project },
+	}));
+
+const { project } = Astro.props;
+---
+
+<Project lang="en" project={project} />

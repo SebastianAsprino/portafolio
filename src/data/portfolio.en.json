@@ -1,0 +1,180 @@
+{
+	"about": {
+		"bio": "I build software end to end: APIs, databases, interfaces and deployment. I move comfortably between TypeScript, Python and Go; between React and Svelte; between AWS Lambda and Cloudflare Workers. I care about clean code, well-thought-out systems and products people enjoy using.",
+		"currently": "Fullstack Engineer at My Little Venture"
+	},
+	"contact": {
+		"available_for": "freelance work, contracts and remote positions"
+	},
+	"summary": {
+		"intro": "Fullstack developer in Barranquilla, Colombia, with experience in enterprise-scale production systems. I have worked on B2C marketplaces with serverless microservices, geospatial analytics platforms, financial systems and streaming platforms — always with a focus on scalable architectures and maintainable code."
+	},
+	"projects": {
+		"mlv": {
+			"tagline": "B2C marketplace built on serverless microservices",
+			"description": "Fullstack enterprise platform: a microservices backend on AWS Lambda with hexagonal architecture and Vertical Slice, and a Next.js 16 frontend with Turbopack. It integrates Stripe payments, Algolia search, OAuth2 authentication and Sentry monitoring in a monorepo managed with pnpm.",
+			"year": "2024–present",
+			"role": "Fullstack Engineer",
+			"type": "SaaS · Marketplace",
+			"highlights": [
+				"Hexagonal architecture (Ports & Adapters) in Lambda services",
+				"Monorepo with pnpm workspaces — independent packages/ and services/",
+				"End-to-end Stripe payments integration",
+				"Real-time search with Algolia react-instantsearch",
+				"Code quality with SonarQube and Vitest coverage"
+			]
+		},
+		"dokkaebi": {
+			"tagline": "Internal ERP for a motorcycle dealership",
+			"description": "Full-stack management system for a motorcycle dealership. It includes a quoting tool with credit pre-qualification and PDF document generation (delivery records, contracts, promissory notes), sales tracking with weekly settlements and bonuses configurable by month, a workshop module with automated authorizations, accounting, and a real-time performance dashboard designed for TV with a gamified team ranking.",
+			"year": "2025–present",
+			"role": "Fullstack Engineer",
+			"type": "ERP · Internal management",
+			"highlights": [
+				"Motorcycle quoting tool with pre-qualification and PDF generation (delivery records, contracts, promissory notes)",
+				"Sales tracking: weekly settlements and bonuses configurable by month",
+				"Workshop module with automatic generation of authorization numbers",
+				"Real-time performance dashboard for TV with a gamified ranking",
+				"End-to-end tests with Playwright"
+			]
+		},
+		"moelog": {
+			"tagline": "Observability that outlives the process it watches",
+			"description": "Open source platform for logs, errors and process health in Node and Bun. The app does no networking: the SDK writes to a local Unix socket and moves on, while a sidecar in a separate process persists, retries and uploads the events to the server. Because it lives outside the app, it detects what no in-process SDK can report: a death by SIGKILL or OOM, a blocked event loop or an app that never started. The project includes the MLWP protocol, four packages published on npm, an ingestion server with a real-time dashboard, the moecorp.org site and a technical talk.",
+			"role": "Creator and maintainer",
+			"type": "Observability · Open source",
+			"highlights": [
+				"SDK of 0.95 kB (Node) and 1.3 kB (Bun) gzipped, with no third-party dependencies anywhere in the chain",
+				"Out-of-process sidecar: detects SIGKILL/OOM, blocked event loops and apps that never start",
+				"E2E suite that triggers all 7 failure modes in Node and Bun and verifies the signal for each one",
+				"Monorepo of 4 packages published on npm, with release-please and a size budget in CI",
+				"Elysia + Drizzle server (Postgres or SQLite) with a live SvelteKit dashboard over WebSocket, images on GHCR and a Dokploy template"
+			]
+		},
+		"cotix": {
+			"tagline": "B2B quoting tool with branded PDFs, in production for 3 companies",
+			"description": "Platform that lets sales reps put quotes together in minutes: it syncs the catalog from WooCommerce, lets them search for products, add them to one or more quotes and adjust prices and quantities, and generates a PDF with each company's branding to send by email or WhatsApp. It includes an admin panel with users, tax IDs (NIT) per branch and quote analytics per sales rep. It is deployed as one instance per client (Equipmaster, Maqimport and Tecnonacho) with a .NET 9 API and an Angular 19 frontend with SSR. Developed at Undercodes S.A.S.; it is presented as a case study because the code belongs to the clients.",
+			"role": "Fullstack Engineer",
+			"type": "B2B SaaS · Sales",
+			"highlights": [
+				"One instance per client: 3 companies in production with their own branding, catalog and tax IDs",
+				"PDF generation with QuestPDF: header and footer for each brand, cached and validated product images",
+				"Daily sync of the WooCommerce catalog (products, categories and images) in a background service",
+				"Quotes sent by email (MJML templates) and WhatsApp, plus CSV export",
+				"JWT authentication with Argon2 passwords and roles; API documentation with Scalar",
+				"Docker images published by GitHub Actions on every deployment"
+			]
+		},
+		"promobiliarias": {
+			"tagline": "Real estate portal with an admin panel",
+			"description": "Real estate listings platform built with SvelteKit and Svelte 5: property search and filtering by city, province, price and bedrooms, a listing submission form with image uploads, an approval flow for administrators and email notifications. API in Elysia (Bun) with Drizzle ORM on PostgreSQL.",
+			"role": "Fullstack Developer",
+			"type": "Real Estate · Marketplace",
+			"highlights": [
+				"Property search and filtering by city, province, price and bedrooms",
+				"Listing submission with image uploads and an admin approval flow",
+				"Email notifications with Nodemailer",
+				"IP-based visitor geolocation to personalize results"
+			]
+		},
+		"solidari": {
+			"tagline": "Fintech platform for online credit applications",
+			"description": "Credit platform for LatAm built with Astro and Svelte on Cloudflare Workers. It includes an interactive credit simulator and a multi-step application form with document uploads (national ID, certificates, proof documents), backed by a Hono API that sends transactional notifications through Resend.",
+			"role": "Fullstack Developer",
+			"type": "Fintech · Credit",
+			"highlights": [
+				"Interactive credit simulator and multi-step application form",
+				"Document upload and validation (national ID, certificates, proof documents)",
+				"Hono API on Cloudflare Workers with emails sent through Resend",
+				"Tests with Vitest using @cloudflare/vitest-pool-workers"
+			]
+		},
+		"anime-paradise": {
+			"tagline": "Media catalog and streaming SPA",
+			"description": "Streaming SPA with React 18, Zustand and React Router v6. REST API with Elysia on the Bun runtime and a distributed LibSQL/Turso database. It includes a shared component library (ParadiseUI), Swagger documentation and a containerized deployment with Docker.",
+			"role": "Fullstack Developer",
+			"type": "Streaming · SPA",
+			"highlights": [
+				"SPA with React 18 and React Router v6",
+				"API with Elysia/Bun for high performance",
+				"Distributed database with LibSQL/Turso",
+				"In-house component library, ParadiseUI"
+			]
+		},
+		"artemisa": {
+			"tagline": "Geospatial analytics platform",
+			"description": "Python/Django backend with advanced GIS capabilities: geospatial data processing with GDAL, GeoPandas and Shapely, a REST API documented with Swagger, and multi-tenant support. Complemented by a rewrite in Go/Fiber for higher throughput.",
+			"role": "Backend Engineer",
+			"type": "Analytics · GIS",
+			"highlights": [
+				"Geospatial processing with GDAL, GeoPandas, Shapely and Pyproj",
+				"API documented with Swagger/OpenAPI (drf-yasg)",
+				"Dynamic database with multi-tenant support",
+				"Strategic rewrite to Go/Fiber driven by performance requirements"
+			]
+		},
+		"moemaker": {
+			"tagline": "WhatsApp bot that turns videos into stickers with sound",
+			"description": "WhatsApp bot built with Baileys and Bun that turns any video into a sticker with sound, WhatsApp's new format. Baileys does not know that message type yet, so the bot builds it by hand in protobuf: an animated WebP sticker with an attached ogg/opus audio track, each encrypted and uploaded separately. The format's real limits were measured with rounds of testing on a phone (1 MB per file, no duration cap), and the converter adjusts size, fps, quality and bitrate with FFmpeg so that a video of any length stays under them. It works in groups with !sticker and in private chats enabled with !bot on, has anti-ban protections, and runs in Docker on Dokploy.",
+			"role": "Creator and maintainer",
+			"type": "Bot · WhatsApp",
+			"highlights": [
+				"Sticker-with-sound message built by hand in protobuf, because Baileys does not support it yet",
+				"Limits measured on a phone: 1 MB per file for image and audio, no duration cap (3-minute stickers play in full)",
+				"FFmpeg converter that lowers size, fps, quality and opus bitrate until image and audio each fit under 950 KB",
+				"Group mode with !sticker and private chats enabled with !bot on; reports progress by editing a single message",
+				"Anti-ban protections: never writes first, random pauses, a queue of 5 conversions and a daily cap per person",
+				"Pack signature in the WebP EXIF and an asprino.dev watermark"
+			]
+		},
+		"jobfilter": {
+			"tagline": "Automated job search across Latin American job boards",
+			"description": "Open source tool that runs on your machine: with one button it searches for openings on 8 Latin American job boards (GetOnBoard, Computrabajo, LinkedIn, elempleo, PeakU, Hireline, Magneto365, Talently) without logging in to any of them. It detects companies that repost the same opening to collect résumés and blacklists them with the evidence, even if they change the title or tweak the text. Each opening is colored by how well it fits your profile, and the list is sorted from most to least compatible. The backend is organized in vertical slices with CQRS and one adapter per platform.",
+			"role": "Creator and maintainer",
+			"type": "Tool · Open source",
+			"highlights": [
+				"Scraping of 8 job boards with one adapter per platform, random pauses, retries and block detection",
+				"Automatic blacklist: recognizes the same opening even if the title or text changes",
+				"Compatibility heat map against the technologies in your profile",
+				"Vertical slices with CQRS; tests with bun test on real fixtures from each job board and CI in GitHub Actions",
+				"Local and login-free: data stays in SQLite and your account is never used"
+			]
+		},
+		"elysia-benchmark": {
+			"name": "ElysiaJS talk",
+			"tagline": "Keynote on Elysia with a live benchmark of 9 frameworks",
+			"description": "A 20–30 minute talk on TypeScript backends with Elysia, built with Slidev. It covers runtimes (Node, Deno, Bun), compares the same endpoint in Express, NestJS and Elysia, and ends with a live benchmark: nine frameworks in six languages (Express, Fastify, NestJS, Django, Spring Boot, Quarkus, Gin, Rocket and Elysia) running in Docker Compose with the same CPU and memory limits. A Bun runner generates the load inside the Docker network and streams the latency of each response to the slide in real time with Server-Sent Events.",
+			"role": "Author and speaker",
+			"type": "Talk · Benchmark",
+			"highlights": [
+				"Live benchmark of 9 frameworks in 6 languages, each with 1 core and 512 MB",
+				"Latencies streamed to the slide in real time with Server-Sent Events",
+				"Load is generated inside the Docker network: the result does not depend on the venue's wifi",
+				"The same endpoint written in Express, NestJS and Elysia to compare philosophies",
+				"CI (slides build and go vet) and benchmark deployment on Dokploy"
+			]
+		},
+		"alcancia": {
+			"tagline": "Personal savings app",
+			"description": "Personal finance app built with SvelteKit, TypeScript and DaisyUI, deployed on Cloudflare Pages. A simple interface to record and visualize savings goals.",
+			"role": "Solo project",
+			"type": "Finance · Personal",
+			"highlights": [
+				"Deployed on Cloudflare Pages (edge)",
+				"UI built with DaisyUI on Tailwind"
+			]
+		},
+		"portafolio": {
+			"name": "This portfolio",
+			"tagline": "Portfolio with an interactive pixel ocean",
+			"description": "Personal portfolio built with Astro and Svelte. The background is a pixel-art ocean rendered on canvas with light rays and fish created by visitors, persisted in Cloudflare Workers KV. Every visitor can design and leave their own fish.",
+			"role": "Solo project",
+			"type": "Portfolio · Creative",
+			"highlights": [
+				"Pixel-art ocean on canvas with light rays and dithered caustics",
+				"Fish created by visitors, stored in KV",
+				"Pixel-art sprite editor in the browser"
+			]
+		}
+	}
+}

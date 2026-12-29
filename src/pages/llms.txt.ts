@@ -28,7 +28,7 @@ ${contactList}
 
 ## Proyectos
 
-${projectList}
+${projectList("es")}
 
 ## Páginas
 
@@ -37,6 +37,14 @@ Estas páginas y las de proyectos tienen versión Markdown: con \`Accept: text/m
 - [Inicio](${abs("/")}): resumen profesional y proyectos destacados.
 - [Tecnologías](${abs("/tecnologias/")}): tecnologías usadas y en qué proyectos.
 - [Contacto](${abs("/contacto/")}): canales de contacto y disponibilidad.
+
+## English version
+
+The whole site is also available in English, with the same Markdown support:
+
+- [Home](${abs("/en/")}): professional summary and all projects, each linking to its English page.
+- [Technologies](${abs("/en/technologies/")}): technologies and the projects that use them.
+- [Contact](${abs("/en/contact/")}): contact channels and availability.
 
 ## Optional
 
