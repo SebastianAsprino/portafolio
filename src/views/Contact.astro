@@ -1,0 +1,160 @@
+---
+import BentoLayout from "../layouts/BentoLayout.astro";
+import { ROUTES, type Lang } from "../lib/i18n";
+import { getPortfolio } from "../lib/portfolio";
+import { SITE, LOCATION_LABEL, webPage } from "../lib/seo";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { about, contact } = getPortfolio(lang);
+
+const t = {
+	es: {
+		title: "Contacto",
+		description: `Contacta a Sebastian Asprino, desarrollador fullstack en ${LOCATION_LABEL}, por email, WhatsApp o LinkedIn. Freelance, contratos y remoto.`,
+		schema: `Canales de contacto de Sebastian Asprino, desarrollador fullstack en ${LOCATION_LABEL}.`,
+		about: "sobre mí",
+		availability: `Desde ${LOCATION_LABEL}. Disponible para ${contact.available_for}.`,
+		channels: "canales",
+	},
+	en: {
+		title: "Contact",
+		description: `Contact Sebastian Asprino, fullstack developer in ${LOCATION_LABEL}, by email, WhatsApp or LinkedIn. Freelance, contract and remote work.`,
+		schema: `Contact channels for Sebastian Asprino, fullstack developer in ${LOCATION_LABEL}.`,
+		about: "about me",
+		availability: `Based in ${LOCATION_LABEL}. Available for ${contact.available_for}.`,
+		channels: "channels",
+	},
+}[lang];
+const title = `${t.title} · Sebastian Asprino`;
+
+const blogUrl = about.links.find((l) => l.label === "Blog")?.url;
+
+const channels = [
+	{ label: "Email", value: contact.email, url: `mailto:${contact.email}` },
+	{
+		label: "WhatsApp",
+		value: contact.whatsapp,
+		url: `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`,
+	},
+	{
+		label: "GitHub",
+		value: contact.github.replace("https://", ""),
+		url: contact.github,
+	},
+	contact.linkedin && {
+		label: "LinkedIn",
+		value: contact.linkedin.replace("https://", ""),
+		url: contact.linkedin,
+	},
+	contact.twitter && {
+		label: "Twitter",
+		value: contact.twitter.replace("https://", ""),
+		url: contact.twitter,
+	},
+	blogUrl && { label: "Blog", value: blogUrl.replace("https://", ""), url: blogUrl },
+].filter((c): c is { label: string; value: string; url: string } => Boolean(c));
+---
+
+<BentoLayout
+	lang={lang}
+	paths={ROUTES.contact}
+	title={title}
+	description={t.description}
+	schema={[webPage("ContactPage", `${SITE}${ROUTES.contact[lang]}`, title, t.schema, lang)]}
+	activeSection="contact"
+	subtitle={t.title}
+>
+	<section class="block">
+		<span class="label">{t.about}</span>
+		<p class="bio">{about.bio}</p>
+		<p class="availability">
+			{t.availability}
+		</p>
+	</section>
+
+	<section class="block">
+		<span class="label">{t.channels}</span>
+		<div class="channel-list">
+			{
+				channels.map((c) => (
+					<a href={c.url} class="channel" target="_blank" rel="noopener">
+						<span class="channel-label">{c.label}</span>
+						<span class="channel-value">{c.value}</span>
+					</a>
+				))
+			}
+		</div>
+	</section>
+</BentoLayout>
+
+<style>
+	.block {
+		background: rgba(0, 10, 30, 0.72);
+		border: 1px solid rgba(130, 200, 255, 0.18);
+		backdrop-filter: blur(2px);
+		padding: 1rem;
+		font-family: var(--font-text);
+		margin-bottom: 6px;
+	}
+
+	.label {
+		font-family: var(--font-text);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: rgba(130, 200, 255, 0.5);
+		display: block;
+		margin-bottom: 0.5rem;
+	}
+
+	.bio {
+		font-size: 0.96rem;
+		color: rgba(200, 232, 248, 0.75);
+		line-height: 1.6;
+		margin-bottom: 0.5rem;
+	}
+
+	.availability {
+		font-size: 0.94rem;
+		color: rgba(130, 200, 255, 0.7);
+	}
+
+	.channel-list {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.channel {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.75rem;
+		text-decoration: none;
+		border: 1px solid rgba(130, 200, 255, 0.18);
+		padding: 0.5rem 0.75rem;
+		background: rgba(0, 10, 30, 0.5);
+		transition: border-color 0.15s;
+	}
+
+	.channel:hover {
+		border-color: rgba(130, 200, 255, 0.5);
+	}
+
+	.channel-label {
+		font-family: var(--font-text);
+		font-size: 0.9rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: rgba(130, 200, 255, 0.6);
+	}
+
+	.channel-value {
+		font-size: 0.94rem;
+		color: #c8e8f8;
+	}
+</style>

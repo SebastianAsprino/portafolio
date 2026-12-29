@@ -1,6 +1,15 @@
 <script lang="ts">
+	import type { Lang } from "../lib/i18n";
+
 	export let images: string[] = [];
 	export let alt = "";
+	export let lang: Lang = "es";
+
+	const TEXT = {
+		es: { enlarge: "ampliar captura", close: "cerrar" },
+		en: { enlarge: "enlarge screenshot", close: "close" },
+	};
+	$: t = TEXT[lang];
 
 	let openIndex: number | null = null;
 	let naturalWidth = 0;
@@ -49,7 +58,7 @@
 
 <div class="image-grid">
 	{#each images as src, i}
-		<button class="thumb" on:click={() => open(i)} aria-label={`ampliar captura ${i + 1}`}>
+		<button class="thumb" on:click={() => open(i)} aria-label={`${t.enlarge} ${i + 1}`}>
 			<img src={src} alt={`${alt} ${i + 1}`} loading="lazy" />
 		</button>
 	{/each}
@@ -64,7 +73,7 @@
 		tabindex="-1"
 		on:mousedown|self={close}
 	>
-		<button class="close-btn" on:click={close} aria-label="cerrar">×</button>
+		<button class="close-btn" on:click={close} aria-label={t.close}>×</button>
 		<img
 			class="lightbox-img"
 			src={images[openIndex]}

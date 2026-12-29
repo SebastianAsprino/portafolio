@@ -2,6 +2,25 @@
 	import { onMount, onDestroy, tick } from "svelte";
 	import FishSprite from "./FishSprite.svelte";
 	import { fetchFishPage, type ApiFish } from "../lib/fish";
+	import { ROUTES, type Lang } from "../lib/i18n";
+
+	export let lang: Lang = "es";
+
+	const TEXT = {
+		es: {
+			loading: "cargando peces...",
+			error: "no se pudo conectar al océano",
+			empty: "el océano está vacío —",
+			first: "sé el primero",
+		},
+		en: {
+			loading: "loading fish...",
+			error: "could not reach the ocean",
+			empty: "the ocean is empty —",
+			first: "be the first",
+		},
+	};
+	$: t = TEXT[lang];
 
 	let fish: ApiFish[] = [];
 	let cursor: string | null = null;
@@ -76,7 +95,7 @@
 	});
 
 	function formatDate(ts: number) {
-		return new Date(ts).toLocaleDateString("es", {
+		return new Date(ts).toLocaleDateString(lang, {
 			day: "numeric",
 			month: "short",
 			year: "numeric",
@@ -85,12 +104,12 @@
 </script>
 
 {#if loading}
-	<div class="status">cargando peces...</div>
+	<div class="status">{t.loading}</div>
 {:else if error}
-	<div class="status">no se pudo conectar al océano</div>
+	<div class="status">{t.error}</div>
 {:else if fish.length === 0}
 	<div class="status">
-		el océano está vacío — <a href="/crear-pez">sé el primero</a>
+		{t.empty} <a href={ROUTES.createFish[lang]}>{t.first}</a>
 	</div>
 {:else}
 	<div class="grid">

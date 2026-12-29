@@ -15,6 +15,8 @@
 # Descubrimiento para agentes (RFC 8288): resumen del sitio y versión Markdown.
 /
   Link: </llms.txt>; rel="describedby"; type="text/markdown", </index.md>; rel="alternate"; type="text/markdown"
+/en/
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </en/index.md>; rel="alternate"; type="text/markdown"
 
 # Las versiones Markdown apuntan a su página HTML para no competir como duplicados.
 /*index.md

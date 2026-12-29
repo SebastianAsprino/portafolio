@@ -1,4 +1,5 @@
 import { CATEGORIES, TECHS, iconPath, resolveTech } from "../data/techs";
+import type { Lang } from "./i18n";
 
 /** Nombre tal cual aparece en un `stack` → ruta de su ícono. */
 export function buildIconMap(names: string[]): Record<string, string> {
@@ -24,7 +25,7 @@ export interface TechGroup {
  * proyecto, los ids de catálogo de su stack (para filtrar sin depender de
  * cómo se escribió cada nombre).
  */
-export function buildTechIndex(projects: { id: string; stack: string[] }[]) {
+export function buildTechIndex(projects: { id: string; stack: string[] }[], lang: Lang) {
 	const techsByProject: Record<string, string[]> = {};
 	const counts = new Map<string, number>();
 	for (const project of projects) {
@@ -35,7 +36,7 @@ export function buildTechIndex(projects: { id: string; stack: string[] }[]) {
 
 	const groups: TechGroup[] = CATEGORIES.map((cat) => ({
 		id: cat.id,
-		label: cat.label,
+		label: cat.label[lang],
 		techs: TECHS.filter((t) => t.category === cat.id).map((t) => ({
 			id: t.id,
 			label: t.label,

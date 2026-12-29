@@ -1,8 +1,17 @@
 <script lang="ts">
 	import { onMount } from "svelte";
-	import { fetchRybbitCount, RYBBIT_WINDOW_LABEL } from "../lib/rybbit";
+	import type { Lang } from "../lib/i18n";
+	import { fetchRybbitCount } from "../lib/rybbit";
 
 	export let siteId: string;
+	export let lang: Lang = "es";
+
+	// Los 7 días son la ventana de lib/rybbit.ts.
+	const TEXT = {
+		es: { title: "Visitas en los últimos 7 días, medidas con Rybbit", label: "visitas · 7 días" },
+		en: { title: "Visits in the last 7 days, measured with Rybbit", label: "visits · 7 days" },
+	};
+	$: t = TEXT[lang];
 
 	// null mientras carga; si falla la píldora desaparece en vez de mostrar un 0 falso.
 	let count: number | null = null;
@@ -20,10 +29,10 @@
 </script>
 
 {#if !failed}
-	<span class="stats" title="Visitas en los últimos {RYBBIT_WINDOW_LABEL}, medidas con Rybbit">
+	<span class="stats" title={t.title}>
 		<span class="dot" aria-hidden="true"></span>
-		<strong>{count === null ? "—" : count.toLocaleString("es")}</strong>
-		visitas · {RYBBIT_WINDOW_LABEL}
+		<strong>{count === null ? "—" : count.toLocaleString(lang)}</strong>
+		{t.label}
 	</span>
 {/if}
 

@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FishCreate from "../components/FishCreate.svelte";
+import LangSwitch from "../components/LangSwitch.astro";
+import { ROUTES, type Lang } from "../lib/i18n";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const t = {
+	es: {
+		title: "Crear Pez · Sebastian Asprino",
+		description: "Diseña tu propio pez pixel-art y suéltalo en el océano del portafolio de Sebastian Asprino.",
+		back: "← inicio",
+	},
+	en: {
+		title: "Create a Fish · Sebastian Asprino",
+		description: "Design your own pixel-art fish and release it into the ocean of Sebastian Asprino's portfolio.",
+		back: "← home",
+	},
+}[lang];
+---
+
+<BaseLayout lang={lang} paths={ROUTES.createFish} title={t.title} description={t.description}>
+	<LangSwitch lang={lang} paths={ROUTES.createFish} side="left" />
+	<a href={ROUTES.home[lang]} class="back-home">{t.back}</a>
+	<FishCreate {lang} client:load autoOpen={true} />
+</BaseLayout>
+
+<style>
+	.back-home {
+		position: fixed;
+		top: 1rem;
+		right: 1rem;
+		z-index: 1;
+		color: rgba(200, 232, 248, 0.6);
+		font-family: var(--font-text);
+		font-size: 0.96rem;
+		text-decoration: none;
+		background: rgba(0, 10, 30, 0.6);
+		border: 1px solid rgba(130, 200, 255, 0.15);
+		padding: 0.3rem 0.7rem;
+		backdrop-filter: blur(4px);
+	}
+
+	.back-home:hover {
+		color: #c8e8f8;
+		border-color: rgba(130, 200, 255, 0.4);
+	}
+</style>

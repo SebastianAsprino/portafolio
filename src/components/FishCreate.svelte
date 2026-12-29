@@ -2,8 +2,66 @@
 	import { onMount } from "svelte";
 	import FishSprite from "./FishSprite.svelte";
 	import { FISH_COLORS, DEFAULT_SPRITES, API_URL } from "../lib/fish";
+	import { ROUTES, type Lang } from "../lib/i18n";
 
 	export let autoOpen = false;
+	export let lang: Lang = "es";
+
+	const TEXT = {
+		es: {
+			templates: ["pez 1", "pez 2", "pez 3", "mini"],
+			drawFirst: "dibuja tu pez primero",
+			required: "nombre y url son requeridos",
+			failed: "error al crear el pez, intenta de nuevo",
+			close: "cerrar",
+			done: "tu pez está en revisión, pronto nadará en el océano",
+			seeAll: "ver todos los peces",
+			clear: "limpiar",
+			undo: "deshacer",
+			pen: "lápiz",
+			fill: "relleno",
+			erase: "borrar",
+			symmetry: "simetría",
+			templatesLabel: "plantillas",
+			preview: "vista previa",
+			drawHint: "dibuja en el lienzo",
+			name: "tu nombre",
+			site: "https://tu-sitio.com",
+			sending: "enviando...",
+			submit: "dejar mi pez en el océano",
+		},
+		en: {
+			templates: ["fish 1", "fish 2", "fish 3", "mini"],
+			drawFirst: "draw your fish first",
+			required: "name and url are required",
+			failed: "could not create the fish, try again",
+			close: "close",
+			done: "your fish is under review, it will be swimming in the ocean soon",
+			seeAll: "see all the fish",
+			clear: "clear",
+			undo: "undo",
+			pen: "pencil",
+			fill: "fill",
+			erase: "erase",
+			symmetry: "symmetry",
+			templatesLabel: "templates",
+			preview: "preview",
+			drawHint: "draw on the canvas",
+			name: "your name",
+			site: "https://your-site.com",
+			sending: "sending...",
+			submit: "leave my fish in the ocean",
+		},
+	};
+	$: t = TEXT[lang];
+
+	// El worker responde los errores en español: en inglés se traducen por status.
+	const API_ERRORS_EN: Record<number, string> = {
+		400: "invalid name, url or drawing",
+		409: "that fish was already submitted",
+		429: "too many fish, wait a moment",
+		503: "the fish tank is full, try again later",
+	};
 
 	let N = 16;
 	let grid: number[][] = makeGrid(N);
@@ -19,9 +77,6 @@
 	let open = false;
 
 	let history: number[][][] = [];
-
-
-	const TEMPLATES = ["pez 1", "pez 2", "pez 3", "mini"];
 
 	function makeGrid(n: number): number[][] {
 		return Array.from({ length: n }, () => new Array(n).fill(0));
@@ -220,11 +275,11 @@
 
 	async function submit() {
 		if (!previewSprite) {
-			errorMsg = "dibuja tu pez primero";
+			errorMsg = t.drawFirst;
 			return;
 		}
 		if (!name.trim() || !url.trim()) {
-			errorMsg = "nombre y url son requeridos";
+			errorMsg = t.required;
 			return;
 		}
 		submitting = true;
@@ -241,11 +296,11 @@
 			});
 			if (!res.ok) {
 				const data = await res.json().catch(() => null);
-				throw new Error(data?.error);
+				throw new Error(lang === "es" ? data?.error : API_ERRORS_EN[res.status]);
 			}
 			done = true;
 		} catch (err) {
-			errorMsg = (err as Error).message || "error al crear el pez, intenta de nuevo";
+			errorMsg = (err as Error).message || t.failed;
 		} finally {
 			submitting = false;
 		}
@@ -263,17 +318,17 @@
 		on:mousedown|self={close}
 	>
 		<div class="modal">
-			<button class="close-btn" on:click={close} aria-label="cerrar">×</button>
+			<button class="close-btn" on:click={close} aria-label={t.close}>×</button>
 
 			{#if done}
 				<div class="done">
 					{#if previewSprite}
 						<FishSprite sprite={previewSprite} scale={6} />
 					{/if}
-					<p>tu pez está en revisión, pronto nadará en el océano</p>
+					<p>{t.done}</p>
 					<div class="done-links">
-						<a href="/peces">ver todos los peces</a>
-						<button class="done-close" on:click={close}>cerrar</button>
+						<a href={ROUTES.fish[lang]}>{t.seeAll}</a>
+						<button class="done-close" on:click={close}>{t.close}</button>
 					</div>
 				</div>
 			{:else}
@@ -318,12 +373,12 @@
 								on:touchstart|preventDefault={() => startSizeHold(1)}
 								on:touchend={stopSizeHold}>+</button
 							>
-							<button class="ctrl-btn" on:click={clearGrid}>limpiar</button>
+							<button class="ctrl-btn" on:click={clearGrid}>{t.clear}</button>
 							<button
 								class="ctrl-btn"
 								on:click={undo}
 								disabled={!history.length}
-								title="ctrl+z">deshacer</button
+								title="ctrl+z">{t.undo}</button
 							>
 						</div>
 
@@ -331,30 +386,30 @@
 							<button
 								class="tool-btn"
 								class:active={tool === "pen"}
-								on:click={() => (tool = "pen")}>lápiz</button
+								on:click={() => (tool = "pen")}>{t.pen}</button
 							>
 							<button
 								class="tool-btn"
 								class:active={tool === "fill"}
-								on:click={() => (tool = "fill")}>relleno</button
+								on:click={() => (tool = "fill")}>{t.fill}</button
 							>
 							<button
 								class="tool-btn"
 								class:active={tool === "erase"}
-								on:click={() => (tool = "erase")}>borrar</button
+								on:click={() => (tool = "erase")}>{t.erase}</button
 							>
 							<button
 								class="tool-btn"
 								class:active={symmetry}
-								on:click={() => (symmetry = !symmetry)}>simetría</button
+								on:click={() => (symmetry = !symmetry)}>{t.symmetry}</button
 							>
 						</div>
 
 						<div class="tpl-row">
-							<span class="section-label">plantillas</span>
-							{#each TEMPLATES as t, i}
+							<span class="section-label">{t.templatesLabel}</span>
+							{#each t.templates as template, i}
 								<button class="tpl-btn" on:click={() => loadTemplate(i)}
-									>{t}</button
+									>{template}</button
 								>
 							{/each}
 						</div>
@@ -374,24 +429,24 @@
 						</div>
 
 						<div class="preview-row">
-							<span class="section-label">vista previa</span>
+							<span class="section-label">{t.preview}</span>
 							{#if previewSprite}
 								<FishSprite sprite={previewSprite} scale={4} />
 							{:else}
-								<span class="hint">dibuja en el lienzo</span>
+								<span class="hint">{t.drawHint}</span>
 							{/if}
 						</div>
 
 						<div class="fields">
 							<input
 								bind:value={name}
-								placeholder="tu nombre"
+								placeholder={t.name}
 								maxlength="40"
 								disabled={submitting}
 							/>
 							<input
 								bind:value={url}
-								placeholder="https://tu-sitio.com"
+								placeholder={t.site}
 								type="url"
 								disabled={submitting}
 							/>
@@ -401,7 +456,7 @@
 								on:click={submit}
 								disabled={submitting || !previewSprite}
 							>
-								{submitting ? "enviando..." : "dejar mi pez en el océano"}
+								{submitting ? t.sending : t.submit}
 							</button>
 						</div>
 					</div>

@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 	import RybbitStats from "./RybbitStats.svelte";
+	import { projectPaths, type Lang } from "../lib/i18n";
+
+	export let lang: Lang = "es";
 
 	export let project: {
 		id: string;
@@ -83,7 +86,7 @@
 	</div>
 
 	<h3 class="name">
-		<a href="/proyectos/{project.slug}" class="card-link">{project.name}</a>
+		<a href={projectPaths(project.slug)[lang]} class="card-link">{project.name}</a>
 	</h3>
 	<p class="tagline">{project.tagline}</p>
 
@@ -102,7 +105,7 @@
 		</div>
 
 		{#if project.rybbitWidget}
-			<RybbitStats siteId={project.rybbitWidget} />
+			<RybbitStats {lang} siteId={project.rybbitWidget} />
 		{/if}
 	</div>
 </article>
