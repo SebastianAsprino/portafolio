@@ -21,8 +21,9 @@ Producción: <https://asprino.dev>
 - **Seguridad**: cabeceras CSP sin `unsafe-inline` para scripts (los hashes de los scripts inline se
   calculan al final del build), HSTS, `frame-ancestors 'none'`, COOP/CORP/COEP y `security.txt`.
 - SEO: Open Graph, Twitter cards y `robots.txt`.
-- **Agentes de IA**: `llms.txt`, preferencias de uso (`Content-Signal`) en `robots.txt`, cabeceras `Link` y
-  versión Markdown de inicio, tecnologías, contacto y proyectos (`Accept: text/markdown` o `<página>/index.md`).
+- **Agentes de IA**: `llms.txt`, preferencias de uso (`Content-Signal`) en `robots.txt`, cabeceras `Link`,
+  versión Markdown de inicio, tecnologías, contacto y proyectos (`Accept: text/markdown` o `<página>/index.md`)
+  y una skill de consulta en `/.well-known/agent-skills/`.
 
 ## Stack
 
@@ -45,6 +46,7 @@ Producción: <https://asprino.dev>
 │   ├── components/       # islas Svelte: OceanBackground, FishCreate, FishGallery, ProjectCard, ...
 │   ├── data/             # portfolio.json (proyectos), cv.json (resumen) y techs.ts (catálogo de tecnologías)
 │   ├── lib/
+│   │   ├── agent-skills.ts # skills para agentes, publicadas en /.well-known/agent-skills/
 │   │   ├── fish.ts        # paleta, sprites por defecto, cliente de la API de peces
 │   │   ├── markdown.ts    # versión Markdown de las páginas para agentes
 │   │   └── stack.ts       # nombre en `stack` → ícono, e índice de filtros de /tecnologias
