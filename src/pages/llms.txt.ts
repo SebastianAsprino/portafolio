@@ -3,18 +3,13 @@
 import type { APIRoute } from "astro";
 import portfolio from "../data/portfolio.json";
 import cv from "../data/cv.json";
+import { contactList, projectList } from "../lib/markdown";
 
-const { about, contact, projects } = portfolio;
+const { about, contact } = portfolio;
 const { city, region, country } = about.location;
 
 export const GET: APIRoute = ({ site }) => {
 	const abs = (path: string) => new URL(path, site).href;
-	const whatsapp = `https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`;
-
-	const projectLines = projects.map((p) => {
-		const live = p.links.live ? ` Sitio: ${p.links.live}` : "";
-		return `- [${p.name}](${abs(`/proyectos/${p.slug}/`)}): ${p.tagline}. ${p.type}, ${p.year}. Stack: ${p.stack.join(", ")}.${live}`;
-	});
 
 	const body = `# ${about.name}
 
@@ -29,18 +24,15 @@ ${about.name} is a fullstack software engineer based in ${city}, ${country}, ava
 
 ## Contacto
 
-- [Email](mailto:${contact.email}): ${contact.email}
-- [WhatsApp](${whatsapp}): ${contact.whatsapp}
-- [LinkedIn](${contact.linkedin})
-- [GitHub](${contact.github})
-- [X / Twitter](${contact.twitter})
-- [Página de contacto](${abs("/contacto/")})
+${contactList}
 
 ## Proyectos
 
-${projectLines.join("\n")}
+${projectList}
 
 ## Páginas
+
+Estas páginas y las de proyectos tienen versión Markdown: con \`Accept: text/markdown\` o agregando \`index.md\` a la URL.
 
 - [Inicio](${abs("/")}): resumen profesional y proyectos destacados.
 - [Tecnologías](${abs("/tecnologias/")}): tecnologías usadas y en qué proyectos.

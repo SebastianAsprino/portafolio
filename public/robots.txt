@@ -1,4 +1,7 @@
+# Content-Signal (https://contentsignals.org): permite aparecer en buscadores,
+# usar el contenido en respuestas de IA y entrenar modelos.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://asprino.dev/sitemap.xml
