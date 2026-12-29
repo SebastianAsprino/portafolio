@@ -18,6 +18,9 @@ Producción: <https://asprino.dev>
   rayos de luz, partículas y peces que huyen al hacer clic; bucle con paso de tiempo fijo.
 - **Crea tu pez** (`/crear-pez`) y **galería** (`/peces`): editor de pixel art con paleta de 32 colores
   que envía el sprite a un Cloudflare Worker; el pez queda pendiente hasta aprobarlo desde un correo.
+- **Español e inglés**: el español en la raíz y el inglés en `/en/`, enlazados con `hreflang`. Las rutas
+  están en `src/lib/i18n.ts` y los textos de los proyectos en `src/data/portfolio.en.json`; si a un proyecto
+  le falta la traducción, el build falla.
 - **Seguridad**: cabeceras CSP sin `unsafe-inline` para scripts (los hashes de los scripts inline se
   calculan al final del build), HSTS, `frame-ancestors 'none'`, COOP/CORP/COEP y `security.txt`.
 - SEO: Open Graph, Twitter cards y `robots.txt`.
@@ -41,13 +44,16 @@ Producción: <https://asprino.dev>
 ```text
 .
 ├── src/
-│   ├── pages/            # rutas: index, proyectos/[slug], tecnologias, contacto, crear-pez, peces
+│   ├── pages/            # rutas en español y en/ (inglés); cada una solo elige vista e idioma
+│   ├── views/            # contenido de cada página, compartido por los dos idiomas
 │   ├── layouts/          # BaseLayout (meta, analítica, ClientRouter) y BentoLayout
 │   ├── components/       # islas Svelte: OceanBackground, FishCreate, FishGallery, ProjectCard, ...
-│   ├── data/             # portfolio.json (proyectos), cv.json (resumen) y techs.ts (catálogo de tecnologías)
+│   ├── data/             # portfolio.json (proyectos), portfolio.en.json (traducción), cv.json (resumen) y techs.ts (catálogo de tecnologías)
 │   ├── lib/
 │   │   ├── agent-skills.ts # skills para agentes, publicadas en /.well-known/agent-skills/
 │   │   ├── fish.ts        # paleta, sprites por defecto, cliente de la API de peces
+│   │   ├── i18n.ts        # idiomas y URL de cada página en cada uno
+│   │   ├── portfolio.ts   # datos del portafolio por idioma
 │   │   ├── markdown.ts    # versión Markdown de las páginas para agentes
 │   │   └── stack.ts       # nombre en `stack` → ícono, e índice de filtros de /tecnologias
 │   └── integrations/
