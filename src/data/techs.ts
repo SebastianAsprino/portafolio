@@ -71,6 +71,7 @@ const AWS_ZIP_ROOT = "Architecture-Service-Icons_07312026";
 export const TECHS: Tech[] = [
 	// Lenguajes
 	{ id: "typescript", label: "TypeScript", category: "lenguajes", icon: { lib: "typescript" } },
+	{ id: "javascript", label: "JavaScript", category: "lenguajes", icon: { lib: "js" } },
 	{ id: "python", label: "Python", category: "lenguajes", icon: { lib: "python" } },
 	{ id: "go", label: "Go", category: "lenguajes", icon: { lib: "go" } },
 	{ id: "csharp", label: "C#", category: "lenguajes", icon: { lib: "csharp" } },
@@ -104,6 +105,16 @@ export const TECHS: Tech[] = [
 	},
 	{ id: "zustand", label: "Zustand", category: "frontend", icon: { lib: "zustand" } },
 	{ id: "canvas", label: "Canvas API", category: "frontend", icon: { lib: "html5" } },
+	{ id: "threejs", label: "Three.js", category: "frontend", icon: { lib: "threejs" } },
+	{
+		id: "webgl",
+		label: "WebGL",
+		category: "frontend",
+		icon: {
+			svg: "https://cdn.jsdelivr.net/npm/simple-icons@15.0.0/icons/webgl.svg",
+			fill: "#e8e8e8",
+		},
+	},
 	{
 		id: "chartjs",
 		label: "Chart.js",

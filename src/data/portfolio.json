@@ -453,6 +453,44 @@
 			}
 		},
 		{
+			"id": "flower",
+			"name": "flower",
+			"slug": "flower",
+			"tagline": "Campo de flores 3D infinito que corre en el navegador",
+			"description": "Un campo de flores 3D sin bordes que se recorre a pie o volando, hecho con Svelte 5 y Three.js sobre WebGL 2. No usa modelos ni fotos: pétalos, pasto, árboles, luna, nubes y ambiente sonoro salen de funciones, y solo las bailarinas y la canción son archivos. Se puede cambiar la hora del día, sembrar flores que quedan guardadas en el navegador y activar un modo en el que el campo se vuelve texto de su propio código fuente. Para que abra en cualquier equipo, al entrar mide la GPU, elige uno de cinco perfiles de calidad y ajusta la resolución mientras se juega.",
+			"year": "2026",
+			"role": "Solo project",
+			"type": "3D · Creative",
+			"featured": false,
+			"private": false,
+			"stack": [
+				"Three.js",
+				"Svelte 5",
+				"WebGL",
+				"JavaScript",
+				"Vite"
+			],
+			"highlights": [
+				"Seis especies de flores generadas pétalo por pétalo y dibujadas por instancias con shaders propios",
+				"Cinco perfiles de calidad, de ~150 mil a ~8 millones de triángulos: mide la GPU al abrir y baja solo si no alcanza",
+				"Ciclo de día completo con dispersión atmosférica, nubes, luna, estrellas y rayos de sol",
+				"Modo código: una onda convierte flores y pasto en el texto que los genera",
+				"Unas 1.700 bailarinas repartidas por el mapa, al ritmo de una canción que suena más fuerte al acercarse",
+				"Viento, pájaros y grillos sintetizados con Web Audio; controles táctiles en el teléfono"
+			],
+			"image": [
+				"/projects/flower/preview.webp",
+				"/projects/flower/codigo.webp",
+				"/projects/flower/noche.webp",
+				"/projects/flower/bailarinas.webp"
+			],
+			"video": "/projects/flower/demo.webm",
+			"links": {
+				"live": "https://flower.asprino.dev/",
+				"repo": "https://github.com/SebastianAsprino/flower"
+			}
+		},
+		{
 			"id": "jobfilter",
 			"name": "JobFilter",
 			"slug": "jobfilter",
