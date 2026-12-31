@@ -127,6 +127,20 @@
 				"Pack signature in the WebP EXIF and an asprino.dev watermark"
 			]
 		},
+		"flower": {
+			"tagline": "Infinite 3D flower field that runs in the browser",
+			"description": "A borderless 3D flower field you explore on foot or flying, built with Svelte 5 and Three.js on WebGL 2. It uses no models or photos: petals, grass, trees, moon, clouds and ambient sound all come from functions, and only the dancers and the song are files. You can change the time of day, plant flowers that stay saved in the browser, and switch on a mode where the field turns into the text of its own source code. To open on any machine, it measures the GPU on entry, picks one of five quality profiles and adjusts the resolution as you play.",
+			"role": "Solo project",
+			"type": "3D · Creative",
+			"highlights": [
+				"Six flower species generated petal by petal and drawn with instancing and custom shaders",
+				"Five quality profiles, from ~150 thousand to ~8 million triangles: it measures the GPU on load and steps down only if needed",
+				"Full day cycle with atmospheric scattering, clouds, moon, stars and sun rays",
+				"Code mode: a wave turns flowers and grass into the text that generates them",
+				"About 1,700 dancers spread across the map, in time with a song that gets louder as you approach",
+				"Wind, birds and crickets synthesized with Web Audio; touch controls on phones"
+			]
+		},
 		"jobfilter": {
 			"tagline": "Automated job search across Latin American job boards",
 			"description": "Open source tool that runs on your machine: with one button it searches for openings on 8 Latin American job boards (GetOnBoard, Computrabajo, LinkedIn, elempleo, PeakU, Hireline, Magneto365, Talently) without logging in to any of them. It detects companies that repost the same opening to collect résumés and blacklists them with the evidence, even if they change the title or tweak the text. Each opening is colored by how well it fits your profile, and the list is sorted from most to least compatible. The backend is organized in vertical slices with CQRS and one adapter per platform.",
