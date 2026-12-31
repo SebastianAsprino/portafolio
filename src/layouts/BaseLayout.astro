@@ -101,6 +101,12 @@ const jsonLd = JSON.stringify({
 	</body>
 </html>
 
+<script>
+	// Un módulo corre una sola vez aunque el ClientRouter cambie de página.
+	import { registerWebMcpTools } from "../lib/webmcp";
+	registerWebMcpTools();
+</script>
+
 <style is:global>
 	/* Pixelify Sans solo en textos grandes (nombre, nav, títulos), donde se lee
 	   bien; todo lo demás en JetBrains Mono, que es legible a cualquier tamaño. */

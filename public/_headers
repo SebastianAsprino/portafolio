@@ -12,11 +12,22 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site
 
-# Descubrimiento para agentes (RFC 8288): resumen del sitio y versión Markdown.
+# Descubrimiento para agentes (RFC 8288): resumen del sitio, versión Markdown y
+# catálogos de API (RFC 9727) y de recursos para agentes (ARD).
 /
-  Link: </llms.txt>; rel="describedby"; type="text/markdown", </index.md>; rel="alternate"; type="text/markdown"
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </index.md>; rel="alternate"; type="text/markdown", </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json"
 /en/
-  Link: </llms.txt>; rel="describedby"; type="text/markdown", </en/index.md>; rel="alternate"; type="text/markdown"
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </en/index.md>; rel="alternate"; type="text/markdown", </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json"
+
+# Salen de src/lib/discovery.ts. Con CORS para que los lea un agente desde otro origen.
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
+  Access-Control-Allow-Origin: *
+/.well-known/ai-catalog.json
+  Content-Type: application/ai-catalog+json
+  Access-Control-Allow-Origin: *
+/openapi.json
+  Access-Control-Allow-Origin: *
 
 # Las versiones Markdown apuntan a su página HTML para no competir como duplicados.
 /*index.md

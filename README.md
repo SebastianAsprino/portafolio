@@ -22,8 +22,9 @@ Producción: <https://asprino.dev>
   calculan al final del build), HSTS, `frame-ancestors 'none'`, COOP/CORP/COEP y `security.txt`.
 - SEO: Open Graph, Twitter cards y `robots.txt`.
 - **Agentes de IA**: `llms.txt`, preferencias de uso (`Content-Signal`) en `robots.txt`, cabeceras `Link`,
-  versión Markdown de inicio, tecnologías, contacto y proyectos (`Accept: text/markdown` o `<página>/index.md`)
-  y una skill de consulta en `/.well-known/agent-skills/`.
+  versión Markdown de inicio, tecnologías, contacto y proyectos (`Accept: text/markdown` o `<página>/index.md`),
+  una skill de consulta en `/.well-known/agent-skills/`, catálogo de API (`/.well-known/api-catalog`, RFC 9727) con
+  su `openapi.json`, manifiesto ARD (`/.well-known/ai-catalog.json`) y herramientas WebMCP para el agente del navegador.
 
 ## Stack
 
@@ -47,9 +48,11 @@ Producción: <https://asprino.dev>
 │   ├── data/             # portfolio.json (proyectos), cv.json (resumen) y techs.ts (catálogo de tecnologías)
 │   ├── lib/
 │   │   ├── agent-skills.ts # skills para agentes, publicadas en /.well-known/agent-skills/
+│   │   ├── discovery.ts   # catálogo de API, OpenAPI y manifiesto ARD
 │   │   ├── fish.ts        # paleta, sprites por defecto, cliente de la API de peces
 │   │   ├── markdown.ts    # versión Markdown de las páginas para agentes
-│   │   └── stack.ts       # nombre en `stack` → ícono, e índice de filtros de /tecnologias
+│   │   ├── stack.ts       # nombre en `stack` → ícono, e índice de filtros de /tecnologias
+│   │   └── webmcp.ts      # herramientas WebMCP (listar proyectos, ver detalle, contacto, navegar)
 │   └── integrations/
 │       └── csp-headers.mjs # hook astro:build:done que escribe los hashes CSP en dist/_headers
 ├── functions/            # Cloudflare Pages Function: responde Markdown según la cabecera Accept
