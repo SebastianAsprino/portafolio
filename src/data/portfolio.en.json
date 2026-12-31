@@ -74,7 +74,8 @@
 				"Property search and filtering by city, province, price and bedrooms",
 				"Listing submission with image uploads and an admin approval flow",
 				"Email notifications with Nodemailer",
-				"IP-based visitor geolocation to personalize results"
+				"IP-based visitor geolocation to personalize results",
+				"Page transitions with View Transitions: the photo travels from the card to the listing; home page carousel and gallery on hover"
 			]
 		},
 		"solidari": {

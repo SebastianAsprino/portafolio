@@ -271,7 +271,8 @@
 				"Búsqueda y filtrado de propiedades por ciudad, provincia, precio y habitaciones",
 				"Publicación de inmuebles con carga de imágenes y flujo de aprobación admin",
 				"Notificaciones por email con Nodemailer",
-				"Geolocalización de visitantes vía IP para personalizar resultados"
+				"Geolocalización de visitantes vía IP para personalizar resultados",
+				"Transiciones entre páginas con View Transitions: la foto viaja de la tarjeta a la ficha; carrusel en la portada y galería al pasar el mouse"
 			],
 			"image": [
 				"/projects/promobiliarias/preview.webp",
